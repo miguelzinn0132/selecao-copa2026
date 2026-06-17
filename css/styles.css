@@ -130,10 +130,24 @@ header nav a
     margin-bottom: 2%;
 }
 
+.nome input
+{
+    border: green 2px solid;
+    border-radius: 5px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
 .email
 {
     float: inline-end;
     margin-right: 2%;
+}
+
+.email input
+{
+    border: green 2px solid;
+    border-radius: 5px;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 .msg
@@ -149,6 +163,9 @@ header nav a
     margin-left: 1%;
     width: 95%;
     height: 70px;
+    border: green 2px solid;
+    border-radius: 5px;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 .submit
@@ -158,6 +175,9 @@ header nav a
     height: 33%;
     margin-bottom: 3%;
     margin-left: 1%;
+    border: green 2px solid;
+    border-radius: 5px;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 footer
@@ -166,7 +186,7 @@ footer
     background-color: yellow;
     height: 60px;
     color: darkgreen;
-        border: 5px outset yellow;
+    border: 5px outset yellow;
 }
 
 #cbf
