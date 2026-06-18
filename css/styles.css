@@ -133,7 +133,7 @@ header nav a
 .nome input
 {
     border: green 2px solid;
-    border-radius: 5px;
+    border-radius: 25px;
     font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -146,7 +146,7 @@ header nav a
 .email input
 {
     border: green 2px solid;
-    border-radius: 5px;
+    border-radius: 25px;
     font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -164,7 +164,7 @@ header nav a
     width: 95%;
     height: 70px;
     border: green 2px solid;
-    border-radius: 5px;
+    border-radius: 10px;
     font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -175,9 +175,70 @@ header nav a
     height: 33%;
     margin-bottom: 3%;
     margin-left: 1%;
-    border: green 2px solid;
-    border-radius: 5px;
     font-family: Arial, Helvetica, sans-serif;
+}
+
+#titulo
+{
+    text-align: center;
+}
+
+#hexa
+{
+    clear: both;
+    background-color: green;
+    color: white;
+    height: 100%;
+    border-radius: 2.5%;
+    margin-bottom: 50px;
+    border: 5px outset green;
+    float: inline-start;
+    width: 100%;
+}
+
+.left, .right {
+  width: 48%; 
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center; 
+  gap: 20px; 
+}
+
+.left {
+  float: left;
+  clear: left;
+}
+
+.right {
+  float: right;
+  clear: right;
+  flex-direction: row-reverse; 
+  text-align: right; 
+  margin-right: 40px;
+}
+
+#hexa img {
+  width: 300px;
+  height: 200px;
+  border-radius: 5%;
+  flex-shrink: 0; 
+}
+
+.texto-copa {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: white; 
+}
+
+.texto-copa strong {
+  font-size: 1.2rem;
+}
+
+.texto-copa p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
 }
 
 footer
