@@ -1,48 +1,74 @@
-# Seleção Brasileira na Copa do Mundo 2026
+# Loja Techstore Júnior
 
-Site estático (HTML/CSS puro) com informações sobre a Seleção Brasileira na Copa do Mundo de 2026: lista de convocados, agenda de jogos, formulário de apoio e um resumo histórico das copas conquistadas pelo Brasil.
+Site estático de uma loja fictícia (e-commerce simples), com catálogo de produtos e carrinho de compras funcional, feito em HTML, CSS e JavaScript puro (sem frameworks ou backend).
 
 ## Estrutura do repositório
 
 ```
-selecao-copa2026-main/
+sa_samuel-main/
 ├── index.html
 ├── css/
 │   └── styles.css
+├── scripts/
+│   └── scripts.js
 └── img/
-    ├── logo-cbf.png
-    ├── jogador1.jpg ... jogador6.jpg
-    ├── brasil.jpg
-    ├── marrocos.jpg
-    ├── haiti.jpg
-    ├── escocia.jpg
-    └── copa1958.jpg, copa1962.jpg, copa1970.jpg, copa1994.jpg, copa2002.jpg, copa2022.jpg
+    ├── logo.png
+    ├── bg.jpg
+    ├── mouse.webp
+    ├── nokia.png
+    ├── monitor.png
+    ├── psvita.png
+    └── cart.png
 ```
 
+## Descrição de cada arquivo
+
 ### `index.html`
-Página principal (e única) do site. Contém toda a estrutura de conteúdo, dividida em seções:
-
-- **`<header>`** — Título da página, logo da CBF e menu de navegação (`nav`) com âncoras para as seções `#convocados`, `#agenda` e `#form`.
-- **`#convocados`** — Lista numerada com os jogadores convocados (Neymar, Alisson, Vinícius Júnior, Casemiro, Endrick, Weverton), cada um com sua foto.
-- **`#agenda`** — Agenda dos jogos da primeira fase, mostrando data e o confronto (bandeira do Brasil x bandeira do adversário: Marrocos, Haiti e Escócia).
-- **`#form`** — Formulário de contato/apoio com campos de nome, e-mail, mensagem e um botão de enviar (sem lógica de envio implementada, é apenas HTML).
-- **`#hexa`** — Linha do tempo com o histórico dos títulos mundiais do Brasil (Copas de 1958, 1962, 1970 e 1994), alternando imagem e texto à esquerda/direita.
-- **`<footer>`** — Rodapé com marca da CBF e link para o Instagram (ícone embutido em base64 diretamente no HTML).
-
-Não há JavaScript no projeto; toda a interatividade visual vem do CSS.
+Página principal e única do site. Define toda a estrutura da interface:
+- **Cabeçalho**: logo da loja e título ("A Melhor Loja, para você!").
+- **Barra lateral (sidebar)**: menu de navegação com dois links — "Produtos" e o ícone do carrinho — que alternam qual seção fica visível.
+- **Seção "Produtos"**: lista os 4 itens à venda (Aqua Mouse, Nókia Tijolão, Monitor Gamer e PS Vita), cada um com imagem, preço e botão "Adicionar ao carrinho".
+- **Seção "Carrinho"**: mostra os itens adicionados, um formulário (nome/e-mail) e o total da compra.
+- Um `<div id="toast">` usado para exibir notificações rápidas (ex.: "item adicionado").
+- Carrega `css/styles.css` (estilo) e `scripts/scripts.js` (comportamento) no final da página.
 
 ### `css/styles.css`
-Folha de estilos responsável por toda a aparência do site: cores (predominantemente amarelo, verde e azul, remetendo à Seleção), layout das seções via `float`/`flex`/`grid`, bordas arredondadas, espaçamentos e estilização dos elementos de cada seção (`#convocados`, `#agenda`, `#form`, `#hexa`, `footer`, etc.).
+Toda a estilização visual do site, incluindo:
+- Efeito "glassmorphism" (cartões translúcidos com blur) usado no card principal, na sidebar, no formulário e nos itens da lista de produtos/carrinho.
+- Layout em grid para os produtos e layout flexível para a estrutura geral (sidebar + conteúdo).
+- Estilos dos botões (adicionar ao carrinho, remover, finalizar compra), incluindo estados de hover.
+- Estilo da notificação toast (posição fixa, fade in/out).
+- Fundo da página (`img/bg.jpg`) e responsividade básica da barra de rolagem customizada.
+
+### `scripts/scripts.js`
+Toda a lógica/interatividade do site, sem nenhuma biblioteca externa:
+- **Navegação entre seções**: escuta cliques nos links da sidebar e alterna a classe `active`, mostrando "Produtos" ou "Carrinho" sem recarregar a página.
+- **`mostrarToast(mensagem)`**: exibe uma notificação temporária (2 segundos) no rodapé da tela.
+- **`atualizarCarrinho()`**: redesenha a lista do carrinho, calcula o total, aplica automaticamente **10% de desconto** para compras a partir de R$ 500,00, e trata o caso de carrinho vazio.
+- **Botões "Adicionar ao carrinho"**: identificam o produto clicado (pelo texto do item), definem nome e preço fixos, adicionam ao array `carrinho` em memória e atualizam a interface.
+- **Botão "Remover"**: gerado dinamicamente para cada item do carrinho, remove o item do array e atualiza a lista.
+
+> Observação: o carrinho é mantido apenas em uma variável JavaScript (`let carrinho = []`), ou seja, os dados **não persistem** ao recarregar a página, e o formulário de "Finalizar compra" não envia dados para nenhum servidor (é apenas visual).
 
 ### `img/`
-Pasta com todos os recursos visuais usados no `index.html`:
+Pasta com todos os recursos visuais do site:
 
-- **`logo-cbf.png`** — Logo da CBF, usada no cabeçalho e como favicon da aba do navegador.
-- **`jogador1.jpg` a `jogador6.jpg`** — Fotos dos jogadores convocados exibidas na seção de Convocados.
-- **`brasil.jpg`, `marrocos.jpg`, `haiti.jpg`, `escocia.jpg`** — Bandeiras usadas na seção Agenda de Jogos para representar os confrontos.
-- **`copa1958.jpg`, `copa1962.jpg`, `copa1970.jpg`, `copa1994.jpg`** — Imagens usadas na linha do tempo histórica das Copas (seção `#hexa`).
-- **`copa2002.jpg`, `copa2022.jpg`** — Imagens presentes na pasta mas ainda não referenciadas no `index.html` (não estão sendo usadas atualmente na página).
+| Arquivo | Uso |
+|---|---|
+| `logo.png` | Logo da loja, usado no cabeçalho e como favicon |
+| `bg.jpg` | Imagem de fundo de toda a página |
+| `cart.png` | Ícone do carrinho no menu lateral |
+| `mouse.webp` | Foto do produto "Aqua Mouse" |
+| `nokia.png` | Foto do produto "Nókia Tijolão" |
+| `monitor.png` | Foto do produto "Monitor Gamer" |
+| `psvita.png` | Foto do produto "PS Vita" |
 
-## Como visualizar
+## Como executar
 
-Basta abrir o arquivo `index.html` em qualquer navegador — não há dependências, build step ou servidor necessário.
+Por ser um site 100% estático (sem backend), basta abrir o `index.html` diretamente no navegador, ou servir a pasta com um servidor local simples, por exemplo:
+
+```bash
+npx serve .
+# ou
+python3 -m http.server
+```
