@@ -72,3 +72,5 @@ npx serve .
 # ou
 python3 -m http.server
 ```
+
+ou acessar o link do site [aqui](https://lojatechstorejunior.netlify.app/)
